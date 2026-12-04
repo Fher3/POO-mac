@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07060d"><meta property="og:title" content="Feliz cumpleaños, mamá"><meta property="og:description" content="Un regalo hecho con código y letras. Ábrelo."><meta property="og:type" content="website"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Feliz cumpleaños mamá</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
@@ -92,7 +91,7 @@ button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 
   <section class="retrato" id="retrato" aria-label="Retrato pintado">
     <div class="ventana" id="ventana">
-      <div class="barra"><i></i><i></i><i></i><span>foto juntos · pintando <b id="pct">0%</b></span></div>
+      <div class="barra"><i></i><i></i><i></i><span>oleo.py · pintando <b id="pct">0%</b></span></div>
       <div class="lienzo" id="lienzo">
         <canvas id="pintura"></canvas>
         <canvas id="ascii-retrato"></canvas>
@@ -109,6 +108,7 @@ button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 
   <div class="top">
     <span class="titulo" id="titulo"></span>
+    <button type="button" class="mini" id="btn-code" aria-pressed="false">&lt;/&gt; Ver código</button>
   </div>
 
   <div class="abajo" id="abajo">
@@ -143,7 +143,7 @@ button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 // 1) CONFIGURACIÓN
 const CONFIG = {
   para: "mamá", // a quién va dirigido
-  de: "Fher",       // tu nombre (opcional): sale en la última frase
+  de: "",       // tu nombre (opcional): sale en la última frase
   velas: 5      // cuántas velas tiene el pastel
 };
 const q = new URLSearchParams(location.search);
@@ -154,7 +154,7 @@ const mayus = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 function textos() {
   const m = CONFIG.para;
   return {
-    regalo: mayus(m) + ", hoy en tu día. Tengo algo para ti mami.",
+    regalo: mayus(m) + ", hoy es tu día. Tengo algo para ti.",
     osito: "Gracias por abrazarme siempre.",
     retrato1: "Algunas sonrisas merecen quedar pintadas.",
     retrato2: "Tu sonrisa sigue siendo mi lugar favorito.",

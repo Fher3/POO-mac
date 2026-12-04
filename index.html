@@ -92,7 +92,7 @@ button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 
   <section class="retrato" id="retrato" aria-label="Retrato pintado">
     <div class="ventana" id="ventana">
-      <div class="barra"><i></i><i></i><i></i><span>oleo.py · pintando <b id="pct">0%</b></span></div>
+      <div class="barra"><i></i><i></i><i></i><span>foto juntos · pintando <b id="pct">0%</b></span></div>
       <div class="lienzo" id="lienzo">
         <canvas id="pintura"></canvas>
         <canvas id="ascii-retrato"></canvas>
@@ -109,7 +109,6 @@ button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 
   <div class="top">
     <span class="titulo" id="titulo"></span>
-    <button type="button" class="mini" id="btn-code" aria-pressed="false">&lt;/&gt; Ver código</button>
   </div>
 
   <div class="abajo" id="abajo">
@@ -144,7 +143,7 @@ button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 // 1) CONFIGURACIÓN
 const CONFIG = {
   para: "mamá", // a quién va dirigido
-  de: "",       // tu nombre (opcional): sale en la última frase
+  de: "Fher",       // tu nombre (opcional): sale en la última frase
   velas: 5      // cuántas velas tiene el pastel
 };
 const q = new URLSearchParams(location.search);
@@ -155,7 +154,7 @@ const mayus = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 function textos() {
   const m = CONFIG.para;
   return {
-    regalo: mayus(m) + ", hoy es tu día. Tengo algo para ti.",
+    regalo: mayus(m) + ", hoy en tu día. Tengo algo para ti mami.",
     osito: "Gracias por abrazarme siempre.",
     retrato1: "Algunas sonrisas merecen quedar pintadas.",
     retrato2: "Tu sonrisa sigue siendo mi lugar favorito.",

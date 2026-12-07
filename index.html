@@ -1845,5 +1845,64 @@ window.addEventListener("DOMContentLoaded", async () => {
   });
 });
 </script>
+<script>
+// ===== PARCHE: arregla imágenes, escenas y botones =====
+function ajustarRetrato() {
+  const r = $("retrato");
+  r.style.top = AREA.y + "px";
+  r.style.height = AREA.h + "px";
+  const ancho = Math.min(W * 0.94, 760, (AREA.h - 90) * PW / PH);
+  $("ventana").style.width = Math.max(120, ancho) + "px";
+  $("lienzo").style.aspectRatio = PW + " / " + PH;
+}
+function alMedir() {
+  prepararBanner();
+  ajustarRetrato();
+  if (escena === 4 && PL) layoutPastel();
+}
+
+// quita el letrero "preparando..." que tapaba las imágenes
+fotoLista.then(() => { $("preparando").hidden = true; });
+
+// el morph del regalo nunca terminaba y congelaba todo
+const _dibujarMorph = dibujarMorph;
+dibujarMorph = function (ahora) {
+  const fin = _dibujarMorph(ahora);
+  if (fin) morph.activo = false;
+  return fin;
+};
+
+// al cambiar de escena: re-medir y arrancar la pintura en su escena
+const _actualizarUI = actualizarUI;
+actualizarUI = function () {
+  _actualizarUI();
+  medir();
+  if (escena === 2) iniciarPintura(performance.now(), null, 0.9);
+};
+
+// la pintura también avanza en la escena 3
+requestAnimationFrame(function loop(ahora) {
+  requestAnimationFrame(loop);
+  if (escena === 3) pasoPintura(ahora);
+});
+
+// carta final como texto normal y botón de la última escena
+scTextos[5] = () => textos().ramo.join(" ");
+scCta[5] = () => "Ver el código";
+PAS.alApagar = () => { $("cta").textContent = "Ver flores y carta"; };
+
+// botón: no saltarse el pastel antes de soplar y llenar el panel de código
+$("abajo").addEventListener("click", (e) => {
+  if (!e.target.closest("#cta")) return;
+  if (escena === 5 && !$("codeview").textContent) $("codeview").textContent = $("src-js").textContent;
+  if (escena === 4 && !["apagado", "disolviendo", "disuelto"].includes(PAS.estado)) {
+    e.stopPropagation();
+    if (PAS.estado === "espera") {
+      soplarVelas(performance.now());
+      lanzarConfeti(window.innerWidth / 2, window.innerHeight / 2, 45, 500);
+    }
+  }
+}, true);
+</script>
 </body>
 </html>
